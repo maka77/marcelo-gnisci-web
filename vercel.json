@@ -23,6 +23,10 @@
     {
       "source": "/novedades",
       "destination": "/novedades.html"
+    },
+    {
+      "source": "/navidad",
+      "destination": "/navidad.html"
     }
   ]
 }

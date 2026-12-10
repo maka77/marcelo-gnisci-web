@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navidad en Familia | Marcelo Gnisci</title>
+  <meta name="description" content="Navidad en familia: lista de invitados y quién lleva qué para comer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0d0b0c; --card:rgba(255,255,255,.05); --border:rgba(255,255,255,.1); --red:#c8202f; --red2:#e23a48; --gold:#e6b450; --text:#f4efe9; --muted:#b9aea5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; overflow-x:hidden;
+      background: radial-gradient(ellipse at top right, rgba(200,32,47,.25), transparent 55%), radial-gradient(ellipse at bottom left, rgba(230,180,80,.12), transparent 55%), var(--bg); }
+    #snow { position:fixed; inset:0; pointer-events:none; z-index:0; }
+    main { position:relative; z-index:1; max-width:1150px; margin:0 auto; padding:3rem 1.5rem 4rem; }
+    .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; align-items:center; margin-bottom:3rem; }
+    .eyebrow { color:var(--gold); letter-spacing:.3em; text-transform:uppercase; font-size:.8rem; font-weight:600; }
+    h1 { font-family:'Playfair Display',serif; font-size:clamp(2.6rem,6vw,4.8rem); line-height:1.05; margin:.8rem 0 1.2rem;
+      background:linear-gradient(135deg,#fff 30%,var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); font-size:1.15rem; max-width:32rem; line-height:1.6; }
+    .photo-wrap { position:relative; justify-self:center; }
+    .photo-wrap::before { content:''; position:absolute; inset:-12px; border-radius:24px; background:linear-gradient(135deg,var(--red),var(--gold)); filter:blur(28px); opacity:.45; animation:glow 4s ease-in-out infinite alternate; }
+    .photo-wrap img { position:relative; width:100%; max-width:380px; border-radius:20px; border:2px solid rgba(230,180,80,.5); display:block; }
+    @keyframes glow { to { opacity:.75; transform:scale(1.03); } }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:2rem; backdrop-filter:blur(14px); }
+    .card h2 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .badge { font-family:'Inter'; font-size:.9rem; background:linear-gradient(135deg,var(--gold),#c98f2a); color:#1a1205; padding:.4rem .9rem; border-radius:999px; font-weight:600; white-space:nowrap; }
+    .guests { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+    .guests li { padding:.6rem .8rem; border-radius:10px; background:rgba(255,255,255,.03); transition:.25s; }
+    .guests li:hover { background:rgba(200,32,47,.18); transform:translateX(4px); }
+    .guests li::before { content:'★'; color:var(--gold); margin-right:.5rem; }
+    form { display:flex; flex-direction:column; gap:.7rem; margin-bottom:1.5rem; }
+    input { background:rgba(0,0,0,.35); border:1px solid var(--border); border-radius:10px; padding:.85rem 1rem; color:var(--text); font:inherit; transition:.2s; }
+    input:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(230,180,80,.15); }
+    button { background:linear-gradient(135deg,var(--red),var(--red2)); color:#fff; border:none; border-radius:10px; padding:.9rem; font:600 1rem 'Inter'; cursor:pointer; transition:.2s; }
+    button:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,32,47,.4); }
+    button:disabled { opacity:.6; transform:none; }
+    .food { list-style:none; display:flex; flex-direction:column; gap:.5rem; max-height:420px; overflow-y:auto; }
+    .food li { display:flex; justify-content:space-between; gap:1rem; padding:.75rem 1rem; border-radius:10px; background:rgba(255,255,255,.04); border-left:3px solid var(--red); animation:in .4s ease; }
+    .food .who { font-weight:600; }
+    .food .what { color:var(--gold); text-align:right; }
+    .empty { color:var(--muted); font-style:italic; }
+    .msg { font-size:.9rem; min-height:1.2em; color:var(--muted); }
+    @keyframes in { from { opacity:0; transform:translateY(8px); } }
+    footer { text-align:center; margin-top:3rem; color:var(--muted); font-size:.9rem; }
+    footer a { color:var(--gold); text-decoration:none; }
+    @media (max-width:820px) { .hero,.grid { grid-template-columns:1fr; } .hero { text-align:center; } .lead { margin:0 auto; } }
+    @media (max-width:420px) { .guests { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">🎄 Navidad 2026</span>
+        <h1>Navidad en Familia</h1>
+        <p class="lead">¡Nos juntamos a celebrar! Mirá quiénes vienen y anotá qué vas a llevar de comer para que no se repita nada.</p>
+      </div>
+      <div class="photo-wrap"><img src="/navidad-santa.jpg" alt="Marcelo vestido de Papá Noel" /></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Invitados <span class="badge" id="guest-count"></span></h2>
+        <ul class="guests" id="guests"></ul>
+      </div>
+      <div class="card">
+        <h2>¿Qué llevás? 🍽️</h2>
+        <form id="food-form">
+          <input id="input-name" placeholder="Tu nombre" maxlength="60" required />
+          <input id="input-food" placeholder="Qué llevás de comer" maxlength="120" required />
+          <button id="btn-submit" type="submit">Anotarme</button>
+          <span class="msg" id="msg"></span>
+        </form>
+        <ul class="food" id="food-list"><li class="empty">Cargando...</li></ul>
+      </div>
+    </section>
+    <footer><a href="/">← marcelognisci.com</a></footer>
+  </main>
+  <script type="module" src="/src/navidad.js"></script>
+</body>
+</html>
