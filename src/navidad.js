@@ -4,6 +4,7 @@ const GUESTS = [
   'Javier Gnisci', 'Vivi Guzman', 'Mia Gnisci', 'Juan Gnisci',
   'Consuelo Zarate', 'Miguel Gnisci', 'Silvina Maria Poggi', 'Sol Gnisci',
   'Cecilia Gnisci', 'Gustavo Kowienski', 'Graciela Filippelli', 'Jorge Kowienski',
+  'Marcelo Alberto Gnisci',
 ]
 
 document.getElementById('guest-count').textContent = `${GUESTS.length} invitados`
