@@ -17,7 +17,7 @@ async function loadFood() {
   const { data, error } = await supabase.from('navidad_comidas').select('*').order('created_at')
   if (error) { list.innerHTML = '<li class="empty">No se pudo cargar la lista.</li>'; return }
   list.innerHTML = data.length
-    ? data.map(r => `<li><span class="who">${esc(r.nombre)}</span><span class="what">${esc(r.comida)}</span></li>`).join('')
+    ? data.map(r => `<li><span class="who">${esc(r.nombre)}</span><span class="what">${esc(r.comida)}<button class="del" data-id="${r.id}" title="Borrar">✕</button></span></li>`).join('')
     : '<li class="empty">Todavía nadie se anotó. ¡Sé el primero!</li>'
 }
 
@@ -33,6 +33,14 @@ document.getElementById('food-form').addEventListener('submit', async e => {
   if (error) { msg.textContent = 'Error al anotarte, probá de nuevo.'; return }
   msg.textContent = '¡Listo! Quedaste anotado 🎅'
   document.getElementById('input-food').value = ''
+  loadFood()
+})
+
+list.addEventListener('click', async e => {
+  const b = e.target.closest('.del')
+  if (!b || !confirm('¿Borrar esta comida?')) return
+  const { error } = await supabase.from('navidad_comidas').delete().eq('id', b.dataset.id)
+  if (error) { msg.textContent = 'No se pudo borrar.'; return }
   loadFood()
 })
 

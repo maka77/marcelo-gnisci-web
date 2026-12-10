@@ -42,6 +42,9 @@
     .food .who { font-weight:600; }
     .food .what { color:var(--gold); text-align:right; }
     .empty { color:var(--muted); font-style:italic; }
+    .food .what { display:flex; align-items:center; gap:.6rem; }
+    .del { background:transparent; border:1px solid var(--border); color:var(--muted); padding:.15rem .45rem; font-size:.8rem; border-radius:6px; }
+    .del:hover { background:var(--red); color:#fff; box-shadow:none; transform:none; }
     .msg { font-size:.9rem; min-height:1.2em; color:var(--muted); }
     @keyframes in { from { opacity:0; transform:translateY(8px); } }
     footer { text-align:center; margin-top:3rem; color:var(--muted); font-size:.9rem; }
